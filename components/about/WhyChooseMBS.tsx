@@ -40,16 +40,6 @@ const reasons = [
     description: "Every project follows industry-standard safety practices for workers and clients.",
   },
   {
-    icon: Wrench,
-    title: "Modern Technology",
-    description: "Advanced equipment and engineering methods for durable and efficient structures.",
-  },
-  {
-    icon: Users,
-    title: "Experienced Team",
-    description: "Dedicated architects, engineers, supervisors, and skilled technicians.",
-  },
-  {
     icon: CheckCircle2,
     title: "Customer Satisfaction",
     description: "Long-term relationships built on trust, transparency, and excellent service.",

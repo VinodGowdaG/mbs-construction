@@ -28,17 +28,17 @@ export const aboutData = {
     },
 
     {
-      value: "250+",
+      value: "100+",
       label: "Projects Completed",
     },
 
     {
-      value: "120+",
+      value: "50+",
       label: "Happy Clients",
     },
 
     {
-      value: "40+",
+      value: "10+",
       label: "Expert Engineers",
     },
   ],

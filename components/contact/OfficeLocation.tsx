@@ -115,7 +115,7 @@ export default function OfficeLocation() {
                     </h3>
 
                     <p className="mt-2 leading-7 text-slate-600">
-                      Bengaluru,
+                      Nelamangala, Bengaluru,
                       <br />
                       Karnataka,
                       <br />
