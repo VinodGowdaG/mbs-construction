@@ -21,7 +21,7 @@ const stats = [
   },
   {
     icon: Users,
-    number: "80+",
+    number: "50+",
     title: "Happy Clients",
   },
   {
