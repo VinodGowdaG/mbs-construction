@@ -1,18 +1,5 @@
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
-
+import { permanentRedirect } from "next/navigation";
 import { featuredProjects } from "@/data/projectData";
-
-import ProjectHero from "@/components/projects/ProjectHero";
-import ProjectOverview from "@/components/projects/ProjectOverview";
-import ProjectGallery from "@/components/projects/ProjectGallery";
-import ProjectSpecifications from "@/components/projects/ProjectSpecifications";
-import ProjectFeatures from "@/components/projects/ProjectFeatures";
-import RelatedProjects from "@/components/projects/RelatedProjects";
-import ProjectCTA from "@/components/projects/ProjectCTA";
-import ProjectNavigation from "@/components/projects/ProjectNavigation";
-import ProjectSchema from "@/components/seo/ProjectSchema";
 
 interface Props {
   params: Promise<{
@@ -20,7 +7,9 @@ interface Props {
   }>;
 }
 
-export default async function ProjectDetails({ params }: Props) {
+export default async function ProjectDetailsPage({
+  params,
+}: Props) {
   const { slug } = await params;
 
   const project = featuredProjects.find(
@@ -28,84 +17,8 @@ export default async function ProjectDetails({ params }: Props) {
   );
 
   if (!project) {
-    notFound();
+    permanentRedirect("/projects");
   }
 
-  return (
-    <>
-      <ProjectSchema
-        name={project.title}
-        description={project.description}
-        image={project.image}
-        url={`https://www.mbsconstructions.com/projects/${project.slug}`}
-        location={project.location}
-        client={project.client}
-        year={project.year}
-      />
-      <main className="bg-white">
-
-        <ProjectHero
-          title={project.title}
-          image={project.image}
-          location={project.location}
-          category={project.category}
-        />
-
-        <ProjectOverview
-          overview={project.overview}
-          description={project.description}
-          client={project.client}
-          location={project.location}
-          category={project.category}
-          area={project.area}
-          year={project.year}
-        />
-
-        <ProjectSpecifications
-          specifications={project.specifications}
-        />
-
-        <ProjectFeatures
-          features={project.features}
-        />
-
-        <ProjectGallery
-          title={project.title}
-          gallery={project.gallery}
-        />
-
-        <RelatedProjects
-          currentSlug={project.slug}
-          projects={featuredProjects}
-        />
-
-        <ProjectNavigation
-          currentSlug={project.slug}
-          projects={featuredProjects}
-        />
-
-        <ProjectCTA />
-      </main>
-    </>
-  );
-}
-
-function Info({
-  title,
-  value,
-}: {
-  title: string;
-  value: string;
-}) {
-  return (
-    <div className="border-b border-slate-200 pb-4 last:border-none">
-      <p className="text-sm uppercase tracking-wide text-slate-500">
-        {title}
-      </p>
-
-      <p className="mt-1 text-lg font-semibold text-slate-800">
-        {value}
-      </p>
-    </div>
-  );
+  permanentRedirect(`/projects#${project.slug}`);
 }

@@ -9,47 +9,43 @@ import Services from "@/components/home/services/Services";
 import WhyChooseUs from "@/components/home/whyChoose/WhyChoose";
 import Process from "@/components/home/process/Process";
 import Industries from "@/components/home/industries/Industries";
-import FeaturedProjects from "@/components/home/projects/FeaturedProjects";
 import Testimonials from "@/components/home/testimonials/Testimonials";
 import CTA from "@/components/home/cta/CTA";
 
 export default function Home() {
   return (
     <>
-      {/* Main Hero */}
+      {/* MAIN HERO */}
       <Hero />
 
-      {/* Featured Projects */}
+      {/* FEATURED PROJECTS - AUTOMATIC SLIDER */}
       <ProjectSlider />
 
-      {/* Full Screen Image & Video Slider */}
+      {/* RESPONSIVE IMAGE & VIDEO SLIDER */}
       <MediaHeroSlider />
 
-      {/* About Section */}
+      {/* ABOUT COMPANY */}
       <About />
 
-      {/* Mission & Vision */}
+      {/* MISSION & VISION */}
       <MissionVision />
 
-      {/* Services */}
+      {/* OUR SERVICES */}
       <Services />
 
-      {/* Why Choose Us */}
+      {/* WHY CHOOSE MBS CONSTRUCTIONS */}
       <WhyChooseUs />
 
-      {/* Process */}
+      {/* OUR WORK PROCESS */}
       <Process />
 
-      {/* Industries */}
+      {/* INDUSTRIES WE SERVE */}
       <Industries />
 
-      {/* Featured Projects */}
-      <FeaturedProjects />
-
-      {/* Testimonials */}
+      {/* CLIENT TESTIMONIALS */}
       <Testimonials />
 
-      {/* Contact CTA */}
+      {/* CONTACT & CALL TO ACTION */}
       <CTA />
     </>
   );

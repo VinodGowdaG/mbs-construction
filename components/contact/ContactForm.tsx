@@ -143,7 +143,7 @@ export default function ContactForm() {
               type="submit"
               className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#D62828] px-8 py-4 font-semibold text-white transition hover:bg-red-700"
             >
-              Send Inquiry
+              Send Enquiry
 
               <Send size={18} />
             </button>

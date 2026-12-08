@@ -19,11 +19,11 @@ type Quotation = {
 
 const whatsappNumber = "918147826165";
 const quickQuestions = [
+  "Get a Quotation",
   "Our Services",
   "PEB Buildings",
   "Roofing Solutions",
   "Our Projects",
-  "Get a Quotation",
 ];
 
 const initialQuotation: Quotation = {

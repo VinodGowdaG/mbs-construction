@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import AboutHero from "@/components/about/AboutHero";
@@ -40,38 +41,51 @@ export default function AboutPage() {
         items={[
           {
             name: "Home",
-            url: "https://www.mbsconstructions.com",
+            url: "https://mbsconstructions.com/",
           },
           {
             name: "About",
-            url: "https://www.mbsconstructions.com/about",
+            url: "https://mbsconstructions.com/about",
           },
         ]}
       />
-        <main className="bg-white pt-24 lg:pt-28">
-          <AboutBreadcrumb />
 
-          <AboutHero />
+      <main className="min-h-screen overflow-x-clip bg-white pt-24 lg:pt-28">
 
-          <CompanyStory />
+        {/* Breadcrumb */}
+        <AboutBreadcrumb />
 
-          <CompanyStats />
+        {/* About Hero */}
+        <AboutHero />
 
-          <MissionVision />
+        {/* Company Story */}
+        <CompanyStory />
 
-          <OurValues />
+        {/* Company Statistics */}
+        <CompanyStats />
 
-          <CompanyTimeline />
+        {/* Mission and Vision */}
+        <MissionVision />
 
-          <WhyChooseMBS />
+        {/* Core Values */}
+        <OurValues />
 
-          <Industries />
+        {/* Company Timeline */}
+        <CompanyTimeline />
 
-          <Certifications />
+        {/* Why Choose MBS */}
+        <WhyChooseMBS />
 
-          <AboutCTA />
-        </main>
-      
+        {/* Industries */}
+        <Industries />
+
+        {/* Certifications */}
+        <Certifications />
+
+        {/* Contact CTA */}
+        <AboutCTA />
+
+      </main>
     </>
   );
 }

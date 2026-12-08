@@ -117,7 +117,7 @@ export default function OfficeLocation() {
                     <p className="mt-2 leading-7 text-slate-600">
                       Nelamangala, Bengaluru,
                       <br />
-                      Karnataka,
+                      Karnataka, 562123
                       <br />
                       India
                     </p>

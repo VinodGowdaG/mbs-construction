@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -5,8 +6,6 @@ import { useMemo, useState } from "react";
 import ProjectsHero from "@/components/projects/ProjectsHero";
 import ProjectsFilter from "@/components/projects/ProjectsFilter";
 import ProjectsGrid from "@/components/projects/ProjectsGrid";
-import ProjectCTA from "@/components/projects/ProjectCTA";
-import ProjectsStats from "@/components/projects/ProjectsStats";
 
 import { featuredProjects } from "@/data/projectData";
 
@@ -14,7 +13,9 @@ export default function ProjectsPage() {
   const categories = useMemo(
     () => [
       "All",
-      ...new Set(featuredProjects.map((project) => project.category)),
+      ...new Set(
+        featuredProjects.map((project) => project.category)
+      ),
     ],
     []
   );
@@ -22,26 +23,31 @@ export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
-  const filteredProjects = featuredProjects.filter((project) => {
-    const matchesCategory =
-      activeCategory === "All" ||
-      project.category === activeCategory;
+  const filteredProjects = useMemo(() => {
+    const keyword = search.trim().toLowerCase();
 
-    const keyword = search.toLowerCase();
+    return featuredProjects.filter((project) => {
+      const matchesCategory =
+        activeCategory === "All" ||
+        project.category === activeCategory;
 
-    const matchesSearch =
-      project.title.toLowerCase().includes(keyword) ||
-      project.location.toLowerCase().includes(keyword);
+      const matchesSearch =
+        project.title.toLowerCase().includes(keyword) ||
+        project.location.toLowerCase().includes(keyword) ||
+        project.category.toLowerCase().includes(keyword) ||
+        project.description.toLowerCase().includes(keyword);
 
-    return matchesCategory && matchesSearch;
-  });
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, search]);
 
   return (
-    <main className="bg-white pt-24 lg:pt-28">
+    <main className="min-h-screen bg-white pt-24 lg:pt-28">
+
+      {/* SIMPLE PAGE HEADING */}
       <ProjectsHero />
 
-        <ProjectsStats />
-
+      {/* SEARCH AND CATEGORY FILTERS */}
       <ProjectsFilter
         categories={categories}
         activeCategory={activeCategory}
@@ -51,12 +57,9 @@ export default function ProjectsPage() {
         onSearchChange={setSearch}
       />
 
-      <ProjectsGrid
-        activeCategory={activeCategory}
-        search={search}
-      />
+      {/* ALL PROJECTS */}
+      <ProjectsGrid projects={filteredProjects} />
 
-      <ProjectCTA />
     </main>
   );
 }

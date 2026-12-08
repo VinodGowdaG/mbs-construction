@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -57,41 +58,45 @@ const timeline = [
 
 export default function CompanyTimeline() {
   return (
-    <section className="bg-white py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section
+      id="company-timeline"
+      className="overflow-hidden bg-white py-12 sm:py-16 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 
-        {/* Heading */}
-
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
+          className="mx-auto mb-10 max-w-3xl text-center md:mb-16 lg:mb-20"
         >
-          <span className="text-sm font-semibold uppercase tracking-[0.35em] text-[#0B4EA2]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#0B4EA2] sm:text-sm">
             Our Journey
           </span>
 
-          <h2 className="mt-5 text-5xl font-bold text-[#D62828]">
+          <h2 className="mt-4 text-3xl font-bold leading-tight text-[#D62828] sm:text-4xl lg:text-5xl">
             Company Timeline
           </h2>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base lg:text-lg lg:leading-8">
             Every milestone reflects our dedication to engineering excellence,
             innovation, and delivering successful construction projects.
           </p>
         </motion.div>
 
-        {/* Timeline */}
+        {/* Timeline Container */}
+        <div className="relative w-full">
 
-        <div className="relative">
+          {/* Vertical Timeline Line */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-5 top-0 w-[2px] -translate-x-1/2 bg-[#0B4EA2]/20 sm:left-6 lg:left-1/2 lg:w-1"
+          />
 
-          {/* Vertical Line */}
-
-          <div className="absolute left-6 top-0 h-full w-1 bg-[#0B4EA2]/20 md:left-1/2 md:-translate-x-1/2" />
-
-          <div className="space-y-16">
+          {/* Timeline Items */}
+          <div className="space-y-8 sm:space-y-10 lg:space-y-16">
 
             {timeline.map((item, index) => {
               const Icon = item.icon;
@@ -100,48 +105,61 @@ export default function CompanyTimeline() {
               return (
                 <motion.div
                   key={item.year}
-                  initial={{
-                    opacity: 0,
-                    x: isLeft ? -60 : 60,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    x: 0,
-                  }}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className={`relative flex flex-col md:flex-row ${
+                  className={`relative flex w-full min-w-0 pl-14 sm:pl-20 lg:pl-0 ${
                     isLeft
-                      ? "md:justify-start"
-                      : "md:justify-end"
+                      ? "lg:justify-start"
+                      : "lg:justify-end"
                   }`}
                 >
-                  {/* Timeline Dot */}
 
-                  <div className="absolute left-6 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-[#D62828] text-white shadow-xl md:left-1/2 md:-translate-x-1/2">
-                    <Icon size={26} />
+                  {/* Timeline Icon */}
+                  <div
+                    className="
+                      absolute left-5 top-5 z-20
+                      flex h-10 w-10 -translate-x-1/2
+                      items-center justify-center
+                      rounded-full bg-[#D62828]
+                      text-white shadow-lg
+                      sm:left-6 sm:h-12 sm:w-12
+                      lg:left-1/2 lg:top-6
+                      lg:h-14 lg:w-14
+                    "
+                  >
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
 
-                  {/* Card */}
-
+                  {/* Timeline Card */}
                   <div
-                    className={`ml-24 w-full rounded-3xl border border-slate-200 bg-white p-8 shadow-lg md:ml-0 md:w-[45%] ${
-                      isLeft
-                        ? "md:mr-auto"
-                        : "md:ml-auto"
-                    }`}
+                    className="
+                      w-full min-w-0
+                      rounded-2xl border border-slate-200
+                      bg-white p-4 shadow-md
+                      transition-shadow duration-300
+                      hover:shadow-xl
+                      sm:p-6
+                      lg:w-[44%] lg:rounded-3xl lg:p-8
+                    "
                   >
-                    <span className="rounded-full bg-[#0B4EA2]/10 px-4 py-2 text-sm font-bold text-[#0B4EA2]">
+
+                    {/* Year */}
+                    <span className="inline-flex rounded-full bg-[#0B4EA2]/10 px-4 py-2 text-xs font-bold text-[#0B4EA2] sm:text-sm">
                       {item.year}
                     </span>
 
-                    <h3 className="mt-6 text-2xl font-bold text-[#D62828]">
+                    {/* Title */}
+                    <h3 className="mt-4 break-words text-lg font-bold leading-snug text-[#D62828] sm:text-xl lg:mt-6 lg:text-2xl">
                       {item.title}
                     </h3>
 
-                    <p className="mt-4 leading-8 text-slate-600">
+                    {/* Description */}
+                    <p className="mt-3 break-words text-sm leading-7 text-slate-600 sm:text-base lg:mt-4 lg:leading-8">
                       {item.description}
                     </p>
+
                   </div>
                 </motion.div>
               );

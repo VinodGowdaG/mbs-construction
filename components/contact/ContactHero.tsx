@@ -98,7 +98,7 @@ export default function ContactHero() {
             Visit Our Office
           </h3>
           <p className="mt-3 text-slate-600">
-            Bengaluru, Karnataka, India
+            Nelamangala, Bengaluru, Karnataka, India -562123.
           </p>
         </div>
 

@@ -11,27 +11,27 @@ import {
 const schedule = [
   {
     day: "Monday",
-    time: "9:00 AM – 6:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Tuesday",
-    time: "9:00 AM – 6:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Wednesday",
-    time: "9:00 AM – 6:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Thursday",
-    time: "9:00 AM – 6:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Friday",
-    time: "9:00 AM – 6:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Saturday",
-    time: "9:00 AM – 5:00 PM",
+    time: "9:00 AM – 6:30 PM",
   },
   {
     day: "Sunday",
