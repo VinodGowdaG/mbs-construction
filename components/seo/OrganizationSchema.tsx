@@ -1,25 +1,35 @@
 
+import { siteConfig } from "@/lib/site";
+
+const BASE_URL = siteConfig.url;
+
 export default function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "GeneralContractor",
-    "@id": "https://mbsconstructions.com/#organization",
 
-    name: "MBS Constructions",
-    url: "https://mbsconstructions.com",
+    "@type": "GeneralContractor",
+
+    "@id": `${BASE_URL}/#organization`,
+
+    name: siteConfig.name,
+
+    url: BASE_URL,
 
     logo: {
       "@type": "ImageObject",
-      url: "https://mbsconstructions.com/images/logo.png",
+      url: `${BASE_URL}${siteConfig.logo}`,
     },
 
-    image: "https://mbsconstructions.com/images/logo.png",
+    image: `${BASE_URL}${siteConfig.logo}`,
 
-    telephone: "+918147826165",
-    email: "mbsconstructions@gmail.com",
+    telephone: [
+      "+918147826165",
+      "+918147826169",
+    ],
 
-    description:
-      "MBS Constructions specializes in Pre-Engineered Buildings (PEB), warehouse construction, industrial sheds, steel fabrication, civil construction and roofing solutions in Bengaluru and across Karnataka.",
+    email: siteConfig.email,
+
+    description: siteConfig.description,
 
     address: {
       "@type": "PostalAddress",
@@ -33,8 +43,25 @@ export default function OrganizationSchema() {
       name: "Karnataka",
     },
 
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+918147826165",
+        contactType: "customer service",
+        email: siteConfig.email,
+        areaServed: "IN",
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+918147826169",
+        contactType: "customer service",
+        email: siteConfig.email,
+        areaServed: "IN",
+      },
+    ],
+
     sameAs: [
-      "https://www.instagram.com/mbs_roofings_and_peb/",
+      "https://www.instagram.com/mbs_constructions_/",
       "https://www.facebook.com/profile.php?id=61581771645935",
       "https://www.linkedin.com/company/143974101/",
       "https://www.youtube.com/@MBSCONSTRUCTIONS",
@@ -45,7 +72,10 @@ export default function OrganizationSchema() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
+        __html: JSON.stringify(schema).replace(
+          /</g,
+          "\\u003c"
+        ),
       }}
     />
   );

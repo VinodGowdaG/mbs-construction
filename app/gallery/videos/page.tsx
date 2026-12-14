@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import GalleryHero from "@/components/gallery/GalleryHero";
@@ -5,12 +6,43 @@ import GalleryVideos from "@/components/gallery/GalleryVideos";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Construction Videos",
+  title: "Construction Project Videos | PEB & Industrial Construction",
+
   description:
-    "Watch MBS Construction project videos featuring warehouses, Pre-Engineered Buildings (PEB), industrial sheds, roofing, steel fabrication and civil construction projects.",
+    "Watch MBS Constructions project videos featuring warehouses, Pre-Engineered Buildings (PEB), industrial sheds, roofing, steel fabrication, civil construction and drone walkthroughs across Bengaluru and Karnataka.",
 
   alternates: {
-    canonical: "/gallery/videos",
+    canonical: "https://mbsconstructions.com/gallery/videos",
+  },
+
+  openGraph: {
+    title: "Construction Project Videos | MBS Constructions",
+
+    description:
+      "Explore industrial construction, warehouse projects, PEB installation, roofing solutions and project execution videos by MBS Constructions.",
+
+    url: "https://mbsconstructions.com/gallery/videos",
+
+    siteName: "MBS Constructions",
+    locale: "en_IN",
+    type: "website",
+
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MBS Constructions Project Videos",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Construction Project Videos | MBS Constructions",
+    description:
+      "Watch our completed industrial construction and PEB project videos across Karnataka.",
+    images: ["/images/og-image.jpg"],
   },
 };
 

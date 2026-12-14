@@ -1,22 +1,28 @@
+
+import { siteConfig } from "@/lib/site";
+
 export const contactData = {
   hero: {
     title: "Let's Build Your Next Project Together",
+
     subtitle:
-      "Get in touch with MBS Construction for Pre-Engineered Buildings, Warehouses, Civil Construction, Roofing Solutions, Steel Fabrication, and Turnkey Projects.",
+      "Get in touch with MBS Constructions for Pre-Engineered Buildings, Warehouses, Civil Construction, Industrial Sheds, Roofing Solutions, Steel Fabrication and Turnkey Projects.",
+
     image: "/images/contact/contact-hero.png",
   },
 
   office: {
-    company: "MBS Construction",
+    company: siteConfig.name,
 
-    address:
-      "Bengaluru, Karnataka, India",
+    address: siteConfig.address,
 
-    phone: "+91 8147826169",
+    phone: siteConfig.alternatePhone,
 
-    email: "mbsroofings@gmail.com",
+    alternatePhone: siteConfig.phone,
 
-    website: "www.mbsconstructions.com",
+    email: siteConfig.email,
+
+    website: "mbsconstructions.com",
   },
 
   businessHours: [

@@ -1,7 +1,7 @@
-import { Metadata } from "next";
+
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { services } from "@/data/servicesData";
-
 
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceOverview from "@/components/services/ServiceOverview";
@@ -20,21 +20,18 @@ import WhyChooseUs from "@/components/services/WhyChooseUs";
 import ServiceProjects from "@/components/services/ServiceProjects";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 
+const BASE_URL = "https://mbsconstructions.com";
+
 interface Props {
   params: Promise<{
     slug: string;
   }>;
 }
 
-interface MetadataProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
-
+// Dynamic SEO Metadata
 export async function generateMetadata({
   params,
-}: MetadataProps): Promise<Metadata> {
+}: Props): Promise<Metadata> {
   const { slug } = await params;
 
   const service = services.find(
@@ -44,8 +41,14 @@ export async function generateMetadata({
   if (!service) {
     return {
       title: "Service Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
+
+  const canonicalUrl = `${BASE_URL}/services/${service.slug}`;
 
   return {
     title: service.metaTitle,
@@ -54,88 +57,132 @@ export async function generateMetadata({
 
     keywords: service.keywords,
 
+    // Page-specific canonical URL
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
     openGraph: {
       title: service.metaTitle,
-
       description: service.metaDescription,
+
+      url: canonicalUrl,
+
+      siteName: "MBS Constructions",
+      locale: "en_IN",
+      type: "website",
 
       images: [
         {
           url: service.heroImage,
+          alt: `${service.title} - MBS Constructions`,
         },
       ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: service.metaTitle,
+      description: service.metaDescription,
+      images: [service.heroImage],
     },
   };
 }
 
-export default async function ServicePage({ params }: Props) {
+// Dynamic Service Page
+export default async function ServicePage({
+  params,
+}: Props) {
   const { slug } = await params;
 
-  const service = services.find((item) => item.slug === slug);
+  const service = services.find(
+    (item) => item.slug === slug
+  );
 
   if (!service) {
     notFound();
   }
 
-  return (<>
-  <ServiceSchema
-    name={service.title}
-    description={service.shortDescription ?? service.metaDescription}
-    url={`https://www.mbsconstructions.com/services/${service.slug}`}
-  />
+  const canonicalUrl = `${BASE_URL}/services/${service.slug}`;
 
-    <main className="bg-white">
-
-      <ServiceBreadcrumb
-  title={service.title}
-/>
-
-
-      <ServiceHero service={service} />
-
-      <ServiceQuickNav />
-
-      <ServiceOverview service={service} />
-
-      <ServiceHowItWorks
-  steps={service.howItWorks}
-/>
-
-      <ServiceFeatures
-  features={service.features}
-/>
-
-      <ServiceBenefits benefits={service.benefits} />
-
-      <ServiceApplications
-        applications={service.applications}
+  return (
+    <>
+      {/* Service Structured Data */}
+      <ServiceSchema
+        name={service.title}
+        description={
+          service.shortDescription ??
+          service.metaDescription
+        }
+        url={canonicalUrl}
       />
 
-      <ServiceIndustries
-  industries={service.industries}
-/>
+      <main className="bg-white">
 
-      <ServiceProjects
-  serviceSlug={service.slug}
-/>
+        <ServiceBreadcrumb title={service.title} />
 
-      <WhyChooseUs />
+        <ServiceHero service={service} />
 
-      <ServiceComparison comparison={service.comparison} />
+        <ServiceQuickNav />
 
-<ServiceFAQ
-  faqs={service.faqs ?? []}
-/>
+        <ServiceOverview service={service} />
 
-<RelatedServices
-  currentSlug={service.slug}
-  relatedServices={service.relatedServices ?? []}
-/>
+        <ServiceHowItWorks
+          steps={service.howItWorks}
+        />
 
+        <ServiceFeatures
+          features={service.features}
+        />
 
-      <ServiceCTA />
+        <ServiceBenefits
+          benefits={service.benefits}
+        />
 
-    </main>
+        <ServiceApplications
+          applications={service.applications}
+        />
+
+        <ServiceIndustries
+          industries={service.industries}
+        />
+
+        <ServiceProjects
+          serviceSlug={service.slug}
+        />
+
+        <WhyChooseUs />
+
+        <ServiceComparison
+          comparison={service.comparison}
+        />
+
+        <ServiceFAQ
+          faqs={service.faqs ?? []}
+        />
+
+        <RelatedServices
+          currentSlug={service.slug}
+          relatedServices={
+            service.relatedServices ?? []
+          }
+        />
+
+        <ServiceCTA />
+
+      </main>
     </>
   );
 }

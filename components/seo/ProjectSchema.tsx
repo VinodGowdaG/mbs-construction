@@ -1,3 +1,6 @@
+
+const BASE_URL = "https://mbsconstructions.com";
+
 interface ProjectSchemaProps {
   name: string;
   description: string;
@@ -19,19 +22,22 @@ export default function ProjectSchema({
 }: ProjectSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
+
     "@type": "CreativeWork",
 
     name,
 
     description,
 
-    image: `https://www.mbsconstruction.in${image}`,
+    image: new URL(image, BASE_URL).href,
 
-    url,
+    url: new URL(url, BASE_URL).href,
 
     creator: {
       "@type": "Organization",
-      name: "MBS Construction",
+      "@id": `${BASE_URL}/#organization`,
+      name: "MBS Constructions",
+      url: BASE_URL,
     },
 
     about: {
@@ -44,19 +50,19 @@ export default function ProjectSchema({
       name: location,
     },
 
-    sponsor: {
-      "@type": "Organization",
-      name: client,
-    },
-
-    datePublished: year,
+    ...(year && {
+      temporalCoverage: year,
+    }),
   };
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
+        __html: JSON.stringify(schema).replace(
+          /</g,
+          "\\u003c"
+        ),
       }}
     />
   );

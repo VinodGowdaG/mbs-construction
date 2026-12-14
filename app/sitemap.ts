@@ -5,9 +5,10 @@ import { services } from "@/data/servicesData";
 const BASE_URL = "https://mbsconstructions.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Main website pages
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -26,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+
+    // Gallery pages
     {
       url: `${BASE_URL}/gallery`,
       changeFrequency: "weekly",
@@ -37,6 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+  url: `${BASE_URL}/gallery/categories`,
+  changeFrequency: "monthly",
+  priority: 0.7,
+},
+    {
       url: `${BASE_URL}/gallery/videos`,
       changeFrequency: "weekly",
       priority: 0.8,
@@ -46,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+
+    // Dedicated video pages
     {
       url: `${BASE_URL}/videos`,
       changeFrequency: "weekly",
@@ -61,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+
+    // Contact page
     {
       url: `${BASE_URL}/contact`,
       changeFrequency: "monthly",
@@ -68,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // Automatically generate service page URLs
   const servicePages: MetadataRoute.Sitemap =
     services.map((service) => ({
       url: `${BASE_URL}/services/${service.slug}`,
@@ -75,8 +88,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  return [
+  // Combine all website URLs
+  const allPages = [
     ...staticPages,
     ...servicePages,
   ];
+
+  // Prevent duplicate URLs
+  return Array.from(
+    new Map(
+      allPages.map((page) => [page.url, page])
+    ).values()
+  );
 }

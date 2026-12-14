@@ -1,38 +1,48 @@
+
 export const siteConfig = {
-  name: "MBS Construction",
+  name: "MBS Constructions",
 
   shortName: "MBS",
 
-  url: "https://www.mbsconstruction.in",
+  url: "https://mbsconstructions.com",
 
   title:
-    "MBS Construction | PEB, Warehouse & Industrial Construction Company",
+    "MBS Constructions | PEB, Warehouse & Industrial Construction in Bengaluru",
 
   description:
-    "MBS Construction is a leading Pre-Engineered Building (PEB), Warehouse, Factory Building, Steel Fabrication and Roofing Solutions company in Karnataka.",
+    "MBS Constructions provides Pre-Engineered Buildings (PEB), warehouse construction, industrial sheds, factory buildings, civil construction, steel fabrication, roofing solutions and turnkey construction services across Bengaluru and Karnataka.",
 
   keywords: [
+    "MBS Constructions",
+    "MBS Construction",
+    "MBS Groups",
     "PEB",
     "Pre Engineered Buildings",
+    "PEB Manufacturers",
+    "PEB Construction",
     "Warehouse Construction",
+    "Godown Construction",
     "Industrial Shed",
+    "Industrial Shed Construction",
     "Factory Building",
+    "Civil Construction",
     "Steel Fabrication",
     "Roofing Solutions",
-    "MBS Construction",
+    "Turnkey Construction",
+    "PEB Manufacturers in Bangalore",
+    "Warehouse Construction in Bangalore",
     "Industrial Construction Karnataka",
   ],
 
-  email: "info@mbsconstruction.in",
+  email: "mbsroofings@gmail.com",
 
   phone: "+91 8147826165",
 
-  address:
-    "Tumakuru, Karnataka, India",
+  alternatePhone: "+91 8147826169",
+
+  address: "Bengaluru, Karnataka, India",
 
   logo: "/images/logo.png",
 
   ogImage: "/images/og-image.jpg",
-
-  twitter: "@mbsconstruction",
 };

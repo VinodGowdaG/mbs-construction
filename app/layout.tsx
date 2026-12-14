@@ -7,7 +7,6 @@ import MBSChatbot from "@/components/MBSChatbot";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
 
@@ -24,13 +23,23 @@ export const metadata: Metadata = {
     "MBS Constructions provides PEB buildings, warehouse construction, industrial sheds, steel fabrication and roofing solutions in Bengaluru and across Karnataka.",
 
   applicationName: "MBS Constructions",
-  authors: [{ name: "MBS Constructions" }],
+
+  authors: [
+    {
+      name: "MBS Constructions",
+      url: "https://mbsconstructions.com",
+    },
+  ],
+
   creator: "MBS Constructions",
   publisher: "MBS Constructions",
+
+  // Canonical URLs must be defined at page level.
 
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -44,10 +53,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "MBS Constructions",
+
     title:
       "MBS Constructions | PEB & Industrial Construction in Bengaluru",
+
     description:
       "Explore PEB buildings, warehouse construction, industrial sheds, steel fabrication and roofing solutions from MBS Constructions.",
+
     images: [
       {
         url: "/images/og-image.jpg",
@@ -60,28 +72,32 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
+
     title:
       "MBS Constructions | PEB & Industrial Construction in Bengaluru",
+
     description:
       "PEB buildings, warehouse construction, industrial sheds and roofing solutions across Karnataka.",
+
     images: ["/images/og-image.jpg"],
   },
 
   icons: {
-  icon: [
-    {
-      url: "/favicon.ico",
-      sizes: "48x48",
-      type: "image/x-icon",
-    },
-    {
-      url: "/icon.png",
-      type: "image/png",
-    },
-  ],
-  shortcut: "/favicon.ico",
-  apple: "/apple-icon.png",
-},
+    icon: [
+      {
+        url: "/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+      {
+        url: "/icon.png",
+        type: "image/png",
+      },
+    ],
+
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -90,14 +106,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body>
         <OrganizationSchema />
         <WebsiteSchema />
+
         <Navbar />
+
         {children}
+
         <MBSChatbot />
         <WhatsAppButton />
+
         <Footer />
       </body>
     </html>

@@ -1,3 +1,6 @@
+
+import { siteConfig } from "@/lib/site";
+
 interface BreadcrumbItem {
   name: string;
   url: string;
@@ -12,13 +15,17 @@ export default function BreadcrumbSchema({
 }: BreadcrumbSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
+
     "@type": "BreadcrumbList",
 
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
+
       position: index + 1,
+
       name: item.name,
-      item: item.url,
+
+      item: new URL(item.url, siteConfig.url).href,
     })),
   };
 
@@ -26,7 +33,10 @@ export default function BreadcrumbSchema({
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
+        __html: JSON.stringify(schema).replace(
+          /</g,
+          "\\u003c"
+        ),
       }}
     />
   );
