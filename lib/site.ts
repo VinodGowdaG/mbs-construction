@@ -1,4 +1,3 @@
-
 export const siteConfig = {
   name: "MBS Constructions",
 
@@ -34,13 +33,42 @@ export const siteConfig = {
     "Industrial Construction Karnataka",
   ],
 
+  // Official Contact Information
+
   email: "mbsroofings@gmail.com",
 
   phone: "+91 8147826165",
 
   alternatePhone: "+91 8147826169",
 
-  address: "Bengaluru, Karnataka, India",
+  // Official Office Address
+
+  address:
+    "Sy No 125, Hanchipura Village, Kunigal Road, Bengaluru, Karnataka - 562123, India",
+
+  // Structured Address for Google SEO
+
+  streetAddress:
+    "Sy No 125, Hanchipura Village, Kunigal Road",
+
+  addressLocality: "Bengaluru",
+
+  addressRegion: "Karnataka",
+
+  postalCode: "562123",
+
+  addressCountry: "IN",
+
+  // Google Maps
+
+  googleMapsUrl:
+    "https://maps.app.goo.gl/co3FVZqZk9BgJ18HA",
+
+  // Business Hours
+
+  openingHours: "Mo-Sa 09:00-18:00",
+
+  // Brand Assets
 
   logo: "/images/logo.png",
 

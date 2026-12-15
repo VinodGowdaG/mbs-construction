@@ -1,64 +1,86 @@
-
 import { siteConfig } from "@/lib/site";
 
-const BASE_URL = siteConfig.url;
-
 export default function OrganizationSchema() {
+  const siteUrl = siteConfig.url;
+
   const schema = {
     "@context": "https://schema.org",
-
     "@type": "GeneralContractor",
-
-    "@id": `${BASE_URL}/#organization`,
+    "@id": `${siteUrl}/#organization`,
 
     name: siteConfig.name,
+    alternateName: "MBS Construction",
 
-    url: BASE_URL,
+    url: `${siteUrl}/`,
 
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}${siteConfig.logo}`,
+      url: `${siteUrl}${siteConfig.logo}`,
     },
 
-    image: `${BASE_URL}${siteConfig.logo}`,
+    image: `${siteUrl}${siteConfig.logo}`,
+
+    description: siteConfig.description,
 
     telephone: [
-      "+918147826165",
-      "+918147826169",
+      siteConfig.phone.replace(/\s/g, ""),
+      siteConfig.alternatePhone.replace(/\s/g, ""),
     ],
 
     email: siteConfig.email,
 
-    description: siteConfig.description,
+    // Official Business Address
 
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
-      addressCountry: "IN",
+      streetAddress: siteConfig.streetAddress,
+      addressLocality: siteConfig.addressLocality,
+      addressRegion: siteConfig.addressRegion,
+      postalCode: siteConfig.postalCode,
+      addressCountry: siteConfig.addressCountry,
     },
 
-    areaServed: {
-      "@type": "State",
-      name: "Karnataka",
-    },
+    // Google Maps Location
+
+    hasMap: siteConfig.googleMapsUrl,
+
+    // Service Coverage
+
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Bengaluru",
+      },
+      {
+        "@type": "State",
+        name: "Karnataka",
+      },
+    ],
+
+    // Business Hours
+
+    openingHours: siteConfig.openingHours,
+
+    // Contact Information
 
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+918147826165",
-        contactType: "customer service",
+        telephone: siteConfig.phone.replace(/\s/g, ""),
+        contactType: "sales",
         email: siteConfig.email,
         areaServed: "IN",
       },
       {
         "@type": "ContactPoint",
-        telephone: "+918147826169",
+        telephone: siteConfig.alternatePhone.replace(/\s/g, ""),
         contactType: "customer service",
         email: siteConfig.email,
         areaServed: "IN",
       },
     ],
+
+    // Official Social Media Profiles
 
     sameAs: [
       "https://www.instagram.com/mbs_constructions_/",
