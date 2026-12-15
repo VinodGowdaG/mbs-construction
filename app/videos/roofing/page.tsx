@@ -19,7 +19,7 @@ const video = {
 
   content: `${siteUrl}/videos/home-slider/roofing.mp4`,
 
-  uploadDate: "2026-11-11",
+  uploadDate: "2026-11-11T10:00:00+05:30",
 };
 
 export const metadata: Metadata = {
