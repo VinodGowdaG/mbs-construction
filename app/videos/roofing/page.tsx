@@ -93,14 +93,8 @@ export default function RoofingVideoPage() {
     url: video.page,
 
     publisher: {
-      "@type": "GeneralContractor",
-
-      "@id": `${siteUrl}/#organization`,
-
-      name: siteConfig.name,
-
-      url: siteUrl,
-    },
+  "@id": "https://mbsconstructions.com/#organization",
+},
 
     isPartOf: {
       "@id": `${siteUrl}/#website`,
