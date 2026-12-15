@@ -1,5 +1,5 @@
 
-const BASE_URL = "https://mbsconstructions.com";
+import { siteConfig } from "@/lib/site";
 
 interface ServiceSchemaProps {
   name: string;
@@ -12,7 +12,7 @@ export default function ServiceSchema({
   description,
   url,
 }: ServiceSchemaProps) {
-  const canonicalUrl = new URL(url, BASE_URL).href;
+  const canonicalUrl = new URL(url, siteConfig.url).href;
 
   const schema = {
     "@context": "https://schema.org",
@@ -30,18 +30,23 @@ export default function ServiceSchema({
     url: canonicalUrl,
 
     provider: {
-      "@type": "GeneralContractor",
-
-      "@id": `${BASE_URL}/#organization`,
-
-      name: "MBS Constructions",
-
-      url: BASE_URL,
+      "@id": `${siteConfig.url}/#organization`,
     },
 
-    areaServed: {
-      "@type": "State",
-      name: "Karnataka",
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Bengaluru",
+      },
+      {
+        "@type": "State",
+        name: "Karnataka",
+      },
+    ],
+
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
     },
   };
 

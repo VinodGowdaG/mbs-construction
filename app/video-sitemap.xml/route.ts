@@ -1,25 +1,42 @@
 
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/lib/site";
 
-const siteUrl = "https://mbsconstructions.com";
+export const dynamic = "force-static";
+
+const siteUrl = siteConfig.url.replace(/\/+$/, "");
 
 export function GET() {
   const videos = [
     {
       page: "/videos/construction",
-      title: "Industrial Construction & Project Execution",
+
+      title:
+        "Industrial Construction & Project Execution",
+
       description:
-        "Watch industrial construction work and project execution by MBS Constructions.",
-      thumbnail: "/images/video-thumbnails/construction.jpg",
-      content: "/videos/home-slider/construction.mp4",
+        "Watch MBS Constructions showcase industrial construction and project execution, including steel structures, PEB buildings and warehouse construction.",
+
+      thumbnail:
+        "/images/video-thumbnails/construction.jpg",
+
+      content:
+        "/videos/home-slider/construction.mp4",
     },
     {
       page: "/videos/roofing",
-      title: "Industrial Roofing Solutions",
+
+      title:
+        "Industrial Roofing Solutions",
+
       description:
-        "Watch industrial roofing solutions and project work by MBS Constructions.",
-      thumbnail: "/images/video-thumbnails/roofing.jpg",
-      content: "/videos/home-slider/roofing.mp4",
+        "Watch industrial roofing solutions and project execution by MBS Constructions for industrial buildings, factories and warehouses.",
+
+      thumbnail:
+        "/images/video-thumbnails/roofing.jpg",
+
+      content:
+        "/videos/home-slider/roofing.mp4",
     },
   ];
 

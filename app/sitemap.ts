@@ -1,10 +1,11 @@
 
 import type { MetadataRoute } from "next";
 import { services } from "@/data/servicesData";
-
-const BASE_URL = "https://mbsconstructions.com";
+import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const BASE_URL = siteConfig.url.replace(/\/+$/, "");
+
   // Main website pages
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -40,10 +41,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-  url: `${BASE_URL}/gallery/categories`,
-  changeFrequency: "monthly",
-  priority: 0.7,
-},
+      url: `${BASE_URL}/gallery/categories`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     {
       url: `${BASE_URL}/gallery/videos`,
       changeFrequency: "weekly",
@@ -55,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
 
-    // Dedicated video pages
+    // Dedicated video watch pages
     {
       url: `${BASE_URL}/videos`,
       changeFrequency: "weekly",
@@ -80,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Automatically generate service page URLs
+  // Automatically generate all service URLs
   const servicePages: MetadataRoute.Sitemap =
     services.map((service) => ({
       url: `${BASE_URL}/services/${service.slug}`,
@@ -88,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  // Combine all website URLs
+  // Combine static and service pages
   const allPages = [
     ...staticPages,
     ...servicePages,

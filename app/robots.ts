@@ -1,9 +1,10 @@
 
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://mbsconstructions.com";
+import { siteConfig } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const BASE_URL = siteConfig.url.replace(/\/+$/, "");
+
   return {
     rules: [
       {

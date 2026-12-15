@@ -1,20 +1,9 @@
 export const services = [
     {
         id: 1,
-
-        metaTitle:
-  "Pre Engineered Buildings (PEB) | MBS Construction",
-
-metaDescription:
-  "MBS Construction specializes in Pre Engineered Buildings (PEB), industrial sheds, factory buildings, warehouses, and turnkey construction across Karnataka.",
-
-keywords: [
-  "PEB Building",
-  "Pre Engineered Building",
-  "Industrial Shed",
-  "Warehouse Construction",
-  "Steel Structure",
-],
+        metaTitle: "PEB Manufacturers in Bangalore | MBS Constructions",
+        metaDescription: "MBS Constructions provides pre-engineered steel buildings, design, fabrication and erection for factories, warehouses and industrial sheds across Bengaluru and Karnataka.",
+        keywords: ["PEB manufacturers in Bangalore", "PEB construction", "pre-engineered buildings", "industrial steel buildings", "industrial shed construction"],
         slug: "pre-engineered-buildings",
         title: "Pre Engineered Buildings (PEB)",
         shortDescription: "High-quality steel buildings engineered for speed, durability, and cost efficiency.",
@@ -26,7 +15,7 @@ keywords: [
 
         icon: "Building",
 
-        overview: "Pre-Engineered Buildings (PEB) are factory-designed steel structures manufactured with precision and assembled at the project site. They offer faster construction, lower maintenance, and exceptional structural performance.",
+        overview: "MBS Constructions provides pre-engineered buildings (PEB) for industrial projects in Bengaluru and across Karnataka. Our scope includes structural design, factory fabrication, site erection, roofing and cladding. PEB systems can provide efficient clear-span layouts for warehouses, factories and industrial sheds, with construction schedules and structural specifications tailored to each project.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -144,16 +133,20 @@ keywords: [
       "With proper maintenance, a high-quality PEB structure can last more than 50 years."
   },
   {
-    question: "Why choose MBS Construction?",
+    question: "Why choose MBS Constructions?",
     answer:
-      "MBS Construction provides complete design, fabrication, erection, and roofing services with a strong focus on quality, safety, and timely project delivery."
+      "MBS Constructions provides complete design, fabrication, erection, and roofing services with a strong focus on quality, safety, and timely project delivery."
     },
                 ],
 
+        relatedServices: ["warehouse-construction", "steel-fabrication", "roofing-solutions"],
         },
 
         {
         id: 2,
+        metaTitle: "Warehouse Construction in Bangalore | MBS Constructions",
+        metaDescription: "Build industrial warehouses, godowns and logistics facilities with MBS Constructions. Turnkey design, civil work, steel erection and roofing across Karnataka.",
+        keywords: ["warehouse construction in Bangalore", "warehouse builders in Bangalore", "warehouse contractors", "godown construction", "PEB warehouse"],
         slug: "warehouse-construction",
         title: "Warehouse Construction",
 
@@ -166,7 +159,7 @@ keywords: [
 
         icon: "Warehouse",
 
-        overview: "MBS Construction specializes in designing and constructing modern industrial warehouses that maximize storage efficiency, operational workflow, and long-term durability.",
+        overview: "MBS Constructions provides warehouse construction in Bengaluru and across Karnataka, including industrial godowns, logistics warehouses and distribution facilities. Our turnkey scope covers planning, foundations, steel structures, roofing and cladding. Layouts are designed around storage requirements, operational workflow and future expansion needs.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -281,7 +274,7 @@ keywords: [
       "Yes. We provide complete roofing systems, turbo ventilators, skylights, insulation, and rainwater drainage."
   },
   {
-    question: "Why choose MBS Construction?",
+    question: "Why choose MBS Constructions?",
     answer:
       "We deliver durable, cost-effective warehouse solutions with quality materials, experienced engineers, and on-time execution."
   }
@@ -297,6 +290,9 @@ keywords: [
 
     {
         id: 3,
+        metaTitle: "Civil Construction Company in Bangalore | MBS Constructions",
+        metaDescription: "MBS Constructions delivers industrial and commercial civil works, RCC structures, foundations and infrastructure construction across Bengaluru and Karnataka.",
+        keywords: ["civil construction company in Bangalore", "industrial civil contractors", "RCC construction", "factory construction"],
         slug: "civil-construction",
         title: "Civil Construction",
 
@@ -309,7 +305,7 @@ keywords: [
 
         icon: "Hammer",
 
-        overview: "From foundations to industrial infrastructure, MBS Construction delivers reliable civil engineering solutions with a focus on quality, safety, and timely completion.",
+        overview: "MBS Constructions provides industrial and commercial civil construction across Bengaluru and Karnataka, including foundations, RCC structures and civil infrastructure. Our approach covers planning, site preparation, execution and quality checks according to the agreed project requirements.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -424,7 +420,7 @@ keywords: [
       "We execute projects across Karnataka and nearby regions."
   },
   {
-    question: "Why MBS Construction?",
+    question: "Why MBS Constructions?",
     answer:
       "We combine experienced engineers, quality materials, and timely execution for reliable civil construction."
   }
@@ -440,6 +436,9 @@ keywords: [
 
     {
         id: 4,
+        metaTitle: "Industrial Roofing Contractors in Bangalore | MBS Constructions",
+        metaDescription: "Explore industrial roofing installation, metal and UPVC roofing, insulation and ventilation for warehouses and factories across Bengaluru and Karnataka.",
+        keywords: ["industrial roofing contractors in Bangalore", "industrial roofing solutions", "UPVC roofing", "metal roofing", "warehouse roofing"],
         slug: "roofing-solutions",
         title: "Roofing Solutions",
 
@@ -452,7 +451,7 @@ keywords: [
 
         icon: "House",
 
-        overview: "Our roofing systems provide superior protection, weather resistance, thermal insulation, and long-term durability for industrial and commercial buildings.",
+        overview: "MBS Constructions provides industrial roofing solutions in Bengaluru and Karnataka for warehouses, factories and commercial buildings. Our services include metal and UPVC roofing, cladding, insulation and ventilation, with materials selected according to weather exposure, building use and project requirements.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -564,7 +563,7 @@ keywords: [
       "Yes. Our roofing systems are designed for heavy rain, wind loads, and long-term durability."
   },
   {
-    question: "Why choose MBS Construction?",
+    question: "Why choose MBS Constructions?",
     answer:
       "We use premium roofing materials and experienced installation teams to ensure leak-proof and durable roofing solutions."
   }
@@ -579,6 +578,9 @@ keywords: [
 
     {
         id: 5,
+        metaTitle: "Steel Fabrication in Bangalore | MBS Constructions",
+        metaDescription: "MBS Constructions offers structural steel fabrication, transportation and erection for PEB buildings, warehouses and industrial projects across Karnataka.",
+        keywords: ["steel fabrication in Bangalore", "structural steel fabrication", "industrial steel fabrication", "steel structure erection"],
         slug: "steel-fabrication",
         title: "Steel Fabrication",
 
@@ -591,7 +593,7 @@ keywords: [
 
         icon: "Cog",
 
-        overview: "We fabricate high-strength structural steel components for industrial buildings, warehouses, factories, and infrastructure projects.",
+        overview: "MBS Constructions provides structural steel fabrication in Bengaluru and across Karnataka for industrial buildings, warehouses and factories. We fabricate columns, beams, trusses and other steel components to approved engineering drawings, with transportation and site erection available as part of the agreed scope.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -706,7 +708,7 @@ keywords: [
       "Yes. Our facilities are equipped to handle both medium and large-scale industrial fabrication projects."
   },
   {
-    question: "Why choose MBS Construction?",
+    question: "Why choose MBS Constructions?",
     answer:
       "We combine precision fabrication, quality control, and experienced engineers to deliver reliable steel structures."
   }
@@ -720,6 +722,9 @@ keywords: [
 
     {
         id: 6,
+        metaTitle: "Turnkey Industrial Construction in Bangalore | MBS Constructions",
+        metaDescription: "MBS Constructions manages turnkey industrial projects from planning and engineering through civil works, steel erection, roofing and handover across Karnataka.",
+        keywords: ["turnkey industrial construction in Bangalore", "turnkey construction company", "industrial construction contractors", "factory building construction"],
         slug: "turnkey-projects",
         title: "Turnkey Industrial Projects",
 
@@ -732,7 +737,7 @@ keywords: [
 
         icon: "Briefcase",
 
-        overview: "We manage every phase of industrial construction including planning, design, approvals, procurement, execution, quality assurance, and final project handover.",
+        overview: "MBS Constructions provides turnkey industrial construction across Bengaluru and Karnataka, coordinating planning, design, procurement, civil works, steel structures, roofing and project handover. The scope, schedule and responsibilities are agreed according to each industrial or commercial project.",
 
         howItWorks: [
             "Requirement Analysis",
@@ -846,7 +851,7 @@ keywords: [
       "Yes. We specialize in complete industrial construction projects from concept to commissioning."
   },
   {
-    question: "Why choose MBS Construction?",
+    question: "Why choose MBS Constructions?",
     answer:
       "We deliver end-to-end construction solutions with transparent communication, quality execution, and timely completion."
   }

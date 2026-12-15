@@ -1,7 +1,9 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
 import { services } from "@/data/servicesData";
+import { siteConfig } from "@/lib/site";
 
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceOverview from "@/components/services/ServiceOverview";
@@ -20,7 +22,7 @@ import WhyChooseUs from "@/components/services/WhyChooseUs";
 import ServiceProjects from "@/components/services/ServiceProjects";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 
-const BASE_URL = "https://mbsconstructions.com";
+const BASE_URL = siteConfig.url;
 
 interface Props {
   params: Promise<{
@@ -28,7 +30,17 @@ interface Props {
   }>;
 }
 
-// Dynamic SEO Metadata
+// Generate all existing service pages at build time
+export function generateStaticParams() {
+  return services.map((service) => ({
+    slug: service.slug,
+  }));
+}
+
+// Unknown service URLs return 404
+export const dynamicParams = false;
+
+// Individual Service SEO Metadata
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
@@ -48,16 +60,29 @@ export async function generateMetadata({
     };
   }
 
-  const canonicalUrl = `${BASE_URL}/services/${service.slug}`;
+  const canonicalUrl =
+    `${BASE_URL}/services/${service.slug}`;
+
+  // Prevent duplicate company name in page titles
+  const metaTitle = (service.metaTitle ?? service.title)
+  .replace(/\s*\|\s*MBS Constructions\s*$/i, "")
+  .trim();;
+
+  const socialTitle =
+    `${metaTitle} | ${siteConfig.name}`;
+
+  const imageUrl = new URL(
+    service.heroImage,
+    BASE_URL
+  ).toString();
 
   return {
-    title: service.metaTitle,
+    title: metaTitle,
 
     description: service.metaDescription,
 
     keywords: service.keywords,
 
-    // Page-specific canonical URL
     alternates: {
       canonical: canonicalUrl,
     },
@@ -65,6 +90,7 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+
       googleBot: {
         index: true,
         follow: true,
@@ -75,33 +101,31 @@ export async function generateMetadata({
     },
 
     openGraph: {
-      title: service.metaTitle,
+      title: socialTitle,
       description: service.metaDescription,
-
       url: canonicalUrl,
-
-      siteName: "MBS Constructions",
+      siteName: siteConfig.name,
       locale: "en_IN",
       type: "website",
 
       images: [
         {
-          url: service.heroImage,
-          alt: `${service.title} - MBS Constructions`,
+          url: imageUrl,
+          alt: `${service.title} - ${siteConfig.name}`,
         },
       ],
     },
 
     twitter: {
       card: "summary_large_image",
-      title: service.metaTitle,
+      title: socialTitle,
       description: service.metaDescription,
-      images: [service.heroImage],
+      images: [imageUrl],
     },
   };
 }
 
-// Dynamic Service Page
+// Individual Service Page
 export default async function ServicePage({
   params,
 }: Props) {
@@ -115,7 +139,8 @@ export default async function ServicePage({
     notFound();
   }
 
-  const canonicalUrl = `${BASE_URL}/services/${service.slug}`;
+  const canonicalUrl =
+    `${BASE_URL}/services/${service.slug}`;
 
   return (
     <>
