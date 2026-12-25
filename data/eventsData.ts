@@ -22,7 +22,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "May the New Year bring new opportunities, stronger foundations and greater success.",
     greeting: "Wishing you a prosperous year ahead!",
-    image: "/images/events/new-year.jpg",
+    image: "/images/events/new-year.png",
   },
   {
     id: "Sankranti",
@@ -33,7 +33,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the harvest season and the spirit of new beginnings.",
     greeting: "Wishing you a prosperous new year!",
-    image: "/images/events/sankranti.jpg",
+    image: "/images/events/sankranti.png",
   },
   {
     id: "republic-day",
@@ -44,7 +44,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the spirit of unity, freedom and progress. Let's continue building a stronger India.",
     greeting: "Proud to be Indian!",
-    image: "/images/events/republic-day.jpg",
+    image: "/images/events/republic-day.png",
   },
   {
     id: "Vishwa-Karma-Jayanti",
@@ -55,7 +55,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the contributions of artisans and craftsmen to society.",
     greeting: "Wishing you a prosperous year!",
-    image: "/images/events/vishwakarma-jayanti.jpg",
+    image: "/images/events/vishwakarma-jayanti.png",
   },
   {
     id: "Maha-Shivaratri",
@@ -66,7 +66,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the spiritual significance and devotion associated with Lord Shiva.",
     greeting: "Wishing you a blessed day!",
-    image: "/images/events/maha-shivaratri.jpg",
+    image: "/images/events/maha-shivaratri.png",
   },
   {
     id: "Ramzan",
@@ -77,7 +77,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the holy month of Ramzan and the spirit of reflection and devotion.",
     greeting: "Wishing you a blessed Ramzan!",
-    image: "/images/events/ramzan.jpg",
+    image: "/images/events/ramzan.png",
   },
   {
     id: "Good-Friday",
@@ -88,7 +88,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Reflecting on the sacrifice and redemption associated with this holy day.",
     greeting: "Wishing you a blessed Good Friday!",
-    image: "/images/events/good-friday.jpg",
+    image: "/images/events/good-friday.png",
   },
   {
     id: "ambedkar-jayanti",
@@ -99,7 +99,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Honouring the visionary who inspired equality, knowledge and progress.",
     greeting: "Let us build a better tomorrow.",
-    image: "/images/events/ambedkar-jayanti.jpg",
+    image: "/images/events/ambedkar-jayanti.png",
   },
   {
     id: "sri-ram-navami",
@@ -110,7 +110,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the birth of Lord Rama and the values he represents.",
     greeting: "Wishing you a blessed Sri Ram Navami!",
-    image: "/images/events/sri-ram-navami.jpg",
+    image: "/images/events/sri-ram-navami.png",
   },
   {
     id: "hanuman-jayanti",
@@ -121,7 +121,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the valor and devotion of Lord Hanuman.",
     greeting: "Wishing you a blessed Hanuman Jayanti!",
-    image: "/images/events/hanuman-jayanti.jpg",
+    image: "/images/events/hanuman-jayanti.png",
   },
   {
     id: "labour-day",
@@ -132,7 +132,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Every strong structure begins with the dedication and hard work of people. We salute every worker who helps build our world.",
     greeting: "Respect. Recognise. Celebrate.",
-    image: "/images/events/labour-day.jpg",
+    image: "/images/events/labour-day.png",
   },
 
   {
@@ -144,7 +144,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Building a better future means protecting the environment we all share.",
     greeting: "Build responsibly. Live sustainably.",
-    image: "/images/events/environment-day.jpg",
+    image: "/images/events/environment-day.png",
   },
   {
     id: "independence-day",
@@ -155,7 +155,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the courage, unity and dreams that continue to build our nation.",
     greeting: "Together, let's build a stronger India!",
-    image: "/images/events/independence-day.jpg",
+    image: "/images/events/independence-day.png",
   },
   {
     id: "janmashtami",
@@ -166,7 +166,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the birth of Lord Krishna and the values he represents.",
     greeting: "Wishing you a blessed Janmashtami!",
-    image: "/images/events/janmashtami.jpg",
+    image: "/images/events/janmashtami.png",
   },
   {
     id: "Ganesh-Chaturthi",
@@ -177,7 +177,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the birth of Lord Ganesha and the values he represents.",
     greeting: "Wishing you a blessed Ganesh Chaturthi!",
-    image: "/images/events/ganesh-chaturthi.jpg",
+    image: "/images/events/ganesh-chaturthi.png",
   },
   {
     id: "teachers-day",
@@ -188,7 +188,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Honouring the educators who shape the future and inspire knowledge.",
     greeting: "Thank you for your dedication and guidance!",
-    image: "/images/events/teachers-day.jpg",
+    image: "/images/events/teachers-day.png",
   },
   {
     id: "onam",
@@ -199,7 +199,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the harvest festival and the rich culture of Kerala.",
     greeting: "Wishing you a prosperous Onam!",
-    image: "/images/events/onam.jpg",
+    image: "/images/events/onam.png",
   },
   {
     id: "engineers-day",
@@ -210,7 +210,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the minds that turn ideas into innovation and plans into structures.",
     greeting: "Engineering a better tomorrow.",
-    image: "/images/events/engineers-day.jpg",
+    image: "/images/events/engineers-day.png",
   },
   {
     id: "gandhi-jayanti",
@@ -221,7 +221,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Remembering the values of truth, peace and unity.",
     greeting: "Be the change you wish to see.",
-    image: "/images/events/gandhi-jayanti.jpg",
+    image: "/images/events/gandhi-jayanti.png",
   },
   {
     id: "Navaratri",
@@ -232,7 +232,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the victory of good over evil and the divine feminine power.",
     greeting: "Wishing you a blessed Navaratri!",
-    image: "/images/events/navaratri.jpg",
+    image: "/images/events/navaratri.png",
   },
   {
     id: "Vijayadashami Dasara",
@@ -243,7 +243,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the victory of good over evil and the divine feminine power.",
     greeting: "Wishing you a blessed Vijayadashami / Dasara!",
-    image: "/images/events/vijayadashami-dasara.jpg",
+    image: "/images/events/vijayadashami-dasara.png",
   },
   {
     id: "Deepavali",
@@ -254,7 +254,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the festival of lights and the victory of good over evil.",
     greeting: "Wishing you a blessed Deepavali!",
-    image: "/images/events/deepavali.jpg",
+    image: "/images/events/deepavali.png",
   },
   {
     id: "karnataka-rajyotsava",
@@ -265,7 +265,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the pride, culture and heritage of Karnataka.",
     greeting: "ನಮ್ಮ ಹೆಮ್ಮೆ ನಮ್ಮ ಕರ್ನಾಟಕ!",
-    image: "/images/events/karnataka-rajyotsava.jpg",
+    image: "/images/events/karnataka-rajyotsava.png",
   },
   {
     id: "children-day",
@@ -276,7 +276,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the joy and innocence of children.",
     greeting: "Wishing our little ones a wonderful Children's Day!",
-    image: "/images/events/children-day.jpg",
+    image: "/images/events/children-day.png",
   },
   {
     id: "National Farmers Day",
@@ -287,7 +287,7 @@ export const eventsData: FestiveEvent[] = [
     message:
       "Celebrating the contributions of farmers to the nation's economy and food security.",
     greeting: "Wishing our farmers a happy National Farmers Day!",
-    image: "/images/events/national-farmers-day.jpg",
+    image: "/images/events/national-farmers-day.png",
   },
   {
     id: "christmas",
