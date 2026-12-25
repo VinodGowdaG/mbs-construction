@@ -6,6 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import MBSChatbot from "@/components/MBSChatbot";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import EventPopup from "@/components/events/EventPopup";
 
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
 import WebsiteSchema from "@/components/seo/WebsiteSchema";
@@ -114,6 +115,8 @@ export default function RootLayout({
         <Navbar />
 
         {children}
+
+        <EventPopup />
 
         <MBSChatbot />
         <WhatsAppButton />
